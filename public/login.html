@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Admin</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+      background: url("background.jpg") no-repeat center 30% fixed;
+      background-size: cover;
+    }
+    .container {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.6);
+      padding: 40px;
+      border-radius: 12px;
+      width: 350px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    h2 { margin-bottom: 20px; color: #222; }
+    input {
+      width: 100%; padding: 12px; margin-bottom: 16px;
+      border: 1px solid #bbb; border-radius: 8px;
+    }
+    button {
+      width: 100%; padding: 12px;
+      background: #0073aa; border: none;
+      border-radius: 8px; color: #fff;
+      font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #005f8d; }
+    #response { margin-top: 12px; font-weight: bold; color: red; }
+
+    footer {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔐 LOGIN</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit" id="loginBtn">Login</button>
+    </form>
+    <p id="response"></p>
+  </div>
+
+  <footer>
+    © 2025 fixed Login Invalid - Powered By @Schoopiieee.
+  </footer>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const responseEl = document.getElementById("response");
+    const loginBtn = document.getElementById("loginBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "⏳ Login...";
+      responseEl.textContent = "";
+
+      try {
+        const res = await fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          localStorage.setItem("role", data.role); 
+          window.location.href = "/index.html";
+        } else {
+          responseEl.textContent = data.error;
+        }
+      } catch {
+        responseEl.textContent = "❌ Gagal login.";
+      }
+
+      loginBtn.disabled = false;
+      loginBtn.textContent = "Login";
+    });
+  </script>
+</body>
+</html>
